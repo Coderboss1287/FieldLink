@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FIELDLINK | LoRa Communication Simulator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header Bar -->
+    <header class="topbar glass-panel">
+      <div class="brand-group">
+        <div class="brand-logo" aria-hidden="true">F</div>
+        <div class="brand-copy">
+          <span class="eyebrow-tag">OFF-GRID COMMUNICATION</span>
+          <div class="brand-title-row">
+            <span class="brand-title">FIELDLINK</span>
+            <span class="brand-divider" aria-hidden="true">·</span>
+            <span class="brand-subtitle">LoRa text communication system · interactive simulation</span>
+          </div>
+        </div>
+      </div>
+      <div class="status-pill" role="status" aria-live="polite">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span>DEMO MODE · 3 NODES · 868/915 MHz</span>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <h1 class="hero-heading">Stay connected, beyond cellular coverage.</h1>
+      <p class="hero-description">
+        Demonstrate how handheld FIELDLINK devices can exchange short text messages directly or forward them through an intermediate relay node.
+      </p>
+    </section>
+
+    <!-- Main Two-Column Simulator Workspace -->
+    <main class="workspace-grid">
+      <!-- Left Column: Topology + Controls + Status/Inbox -->
+      <div class="left-column">
+        <!-- Interactive 3-Node Network Topology Canvas -->
+        <section class="glass-panel topology-card" aria-label="Interactive 3-Node Network Topology">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <span class="panel-label">NETWORK TOPOLOGY</span>
+              <span class="panel-subhint">Sub-GHz LoRa Mesh · Click any handheld device to toggle power</span>
+            </div>
+            <div class="legend-strip" aria-hidden="true">
+              <span class="legend-item"><span class="legend-dot cyan"></span>Active Link</span>
+              <span class="legend-item"><span class="legend-dot amber"></span>TX / Relay</span>
+              <span class="legend-item"><span class="legend-dot green"></span>ACK</span>
+              <span class="legend-item"><span class="legend-dot dim"></span>Disabled / Offline</span>
+            </div>
+          </div>
+
+          <div class="topology-canvas" id="topology-canvas">
+            <!-- Dynamic SVG Radio Links & Packet Overlay -->
+            <svg class="topology-svg" id="topology-svg" aria-hidden="true">
+              <defs>
+                <filter id="glow-cyan" x="-30%" y="-30%" width="160%" height="160%">
+                  <feGaussianBlur stdDeviation="3.5" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+                <filter id="glow-amber" x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation="4.5" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+                <filter id="glow-green" x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation="4.5" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+
+              <!-- Curved Quadratic Bezier Direct Link A <-> C -->
+              <path id="link-ac-glow" class="radio-link-glow" d="" />
+              <path id="link-ac" class="radio-link link-direct" d="" />
+              <g id="label-ac-group" class="svg-label-group">
+                <rect id="label-ac-bg" class="svg-label-bg" rx="9" ry="9" />
+                <text id="label-ac-text" class="svg-label-text" text-anchor="middle" dominant-baseline="central">
+                  DIRECT LINK (LOS · WITHIN RANGE)
+                </text>
+              </g>
+
+              <!-- Straight Multi-Hop Relay Segment A <-> B -->
+              <path id="link-ab-glow" class="radio-link-glow" d="" />
+              <path id="link-ab" class="radio-link link-hop" d="" />
+              <g id="label-ab-group" class="svg-label-group">
+                <rect id="label-ab-bg" class="svg-label-bg" rx="7" ry="7" />
+                <text id="label-ab-text" class="svg-label-text" text-anchor="middle" dominant-baseline="central">
+                  MULTI-HOP RELAY PATH
+                </text>
+              </g>
+
+              <!-- Straight Multi-Hop Relay Segment B <-> C -->
+              <path id="link-bc-glow" class="radio-link-glow" d="" />
+              <path id="link-bc" class="radio-link link-hop" d="" />
+              <g id="label-bc-group" class="svg-label-group">
+                <rect id="label-bc-bg" class="svg-label-bg" rx="7" ry="7" />
+                <text id="label-bc-text" class="svg-label-text" text-anchor="middle" dominant-baseline="central">
+                  MULTI-HOP RELAY PATH
+                </text>
+              </g>
+
+              <!-- Active Animated Route & Packet Layer -->
+              <path id="active-route-path" class="active-route-path" d="" />
+              <g id="packet-group" class="packet-group" style="display: none;">
+                <circle id="packet-halo" class="packet-halo" r="13" cx="0" cy="0" />
+                <circle id="packet-core" class="packet-core" r="6" cx="0" cy="0" />
+                <g id="packet-tag" transform="translate(0, -19)">
+                  <rect id="packet-tag-bg" x="-30" y="-9" width="60" height="17" rx="5" />
+                  <text id="packet-tag-text" x="0" y="0" text-anchor="middle" dominant-baseline="central">PKT-0001</text>
+                </g>
+              </g>
+            </svg>
+
+            <!-- Node A: FL-A01 (17%) -->
+            <div
+              class="node-unit"
+              id="node-A"
+              data-node="A"
+              role="button"
+              tabindex="0"
+              aria-pressed="true"
+              aria-label="Node A FL-A01, online, click to toggle power"
+              title="Click to toggle Node A (FL-A01) power ON/OFF"
+            >
+              <div class="antenna-assembly">
+                <div class="rf-waves" aria-hidden="true">
+                  <span class="rf-ring r1"></span>
+                  <span class="rf-ring r2"></span>
+                  <span class="rf-ring r3"></span>
+                </div>
+                <div class="antenna-tip"></div>
+                <div class="antenna-mast"></div>
+                <div class="sma-base"></div>
+              </div>
+
+              <div class="transceiver-chassis" id="chassis-A">
+                <div class="ptt-button" aria-hidden="true"></div>
+                <div class="grip-ridges left" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span>
+                </div>
+                <div class="grip-ridges right" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span>
+                </div>
+
+                <div class="speaker-grille" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span>
+                </div>
+
+                <div class="chassis-top-meta">
+                  <span class="status-led online" id="led-A" aria-hidden="true"></span>
+                  <span class="chassis-model">FIELDLINK</span>
+                </div>
+
+                <div class="oled-screen" id="oled-A">
+                  <div class="oled-header">
+                    <span class="oled-id">FL-A01</span>
+                    <div class="rssi-bars" id="rssi-A" aria-hidden="true">
+                      <span class="bar b1 active"></span>
+                      <span class="bar b2 active"></span>
+                      <span class="bar b3 active"></span>
+                      <span class="bar b4 active"></span>
+                    </div>
+                  </div>
+                  <div class="oled-status" id="oled-status-A">READY</div>
+                </div>
+
+                <div class="tactile-keypad" aria-hidden="true">
+                  <span class="key-btn"></span>
+                  <span class="key-btn center"></span>
+                  <span class="key-btn"></span>
+                </div>
+              </div>
+
+              <div class="node-meta">
+                <div class="node-title-line">
+                  <span class="node-name">Node A</span>
+                  <span class="power-chip online" id="power-chip-A">ON</span>
+                </div>
+                <span class="role-badge role-sender" id="badge-A">SENDER</span>
+              </div>
+            </div>
+
+            <!-- Node B: FL-B02 (50%) -->
+            <div
+              class="node-unit"
+              id="node-B"
+              data-node="B"
+              role="button"
+              tabindex="0"
+              aria-pressed="true"
+              aria-label="Node B FL-B02, online, click to toggle power"
+              title="Click to toggle Node B (FL-B02) power ON/OFF"
+            >
+              <div class="antenna-assembly">
+                <div class="rf-waves" aria-hidden="true">
+                  <span class="rf-ring r1"></span>
+                  <span class="rf-ring r2"></span>
+                  <span class="rf-ring r3"></span>
+                </div>
+                <div class="antenna-tip"></div>
+                <div class="antenna-mast"></div>
+                <div class="sma-base"></div>
+              </div>
+
+              <div class="transceiver-chassis" id="chassis-B">
+                <div class="ptt-button" aria-hidden="true"></div>
+                <div class="grip-ridges left" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span>
+                </div>
+                <div class="grip-ridges right" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span>
+                </div>
+
+                <div class="speaker-grille" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span>
+                </div>
+
+                <div class="chassis-top-meta">
+                  <span class="status-led online" id="led-B" aria-hidden="true"></span>
+                  <span class="chassis-model">FIELDLINK</span>
+                </div>
+
+                <div class="oled-screen" id="oled-B">
+                  <div class="oled-header">
+                    <span class="oled-id">FL-B02</span>
+                    <div class="rssi-bars" id="rssi-B" aria-hidden="true">
+                      <span class="bar b1 active"></span>
+                      <span class="bar b2 active"></span>
+                      <span class="bar b3 active"></span>
+                      <span class="bar b4 active"></span>
+                    </div>
+                  </div>
+                  <div class="oled-status" id="oled-status-B">RELAY</div>
+                </div>
+
+                <div class="tactile-keypad" aria-hidden="true">
+                  <span class="key-btn"></span>
+                  <span class="key-btn center"></span>
+                  <span class="key-btn"></span>
+                </div>
+              </div>
+
+              <div class="node-meta">
+                <div class="node-title-line">
+                  <span class="node-name">Node B</span>
+                  <span class="power-chip online" id="power-chip-B">ON</span>
+                </div>
+                <span class="role-badge role-relay" id="badge-B">RELAY NODE</span>
+              </div>
+            </div>
+
+            <!-- Node C: FL-C03 (83%) -->
+            <div
+              class="node-unit"
+              id="node-C"
+              data-node="C"
+              role="button"
+              tabindex="0"
+              aria-pressed="true"
+              aria-label="Node C FL-C03, online, click to toggle power"
+              title="Click to toggle Node C (FL-C03) power ON/OFF"
+            >
+              <div class="antenna-assembly">
+                <div class="rf-waves" aria-hidden="true">
+                  <span class="rf-ring r1"></span>
+                  <span class="rf-ring r2"></span>
+                  <span class="rf-ring r3"></span>
+                </div>
+                <div class="antenna-tip"></div>
+                <div class="antenna-mast"></div>
+                <div class="sma-base"></div>
+              </div>
+
+              <div class="transceiver-chassis" id="chassis-C">
+                <div class="ptt-button" aria-hidden="true"></div>
+                <div class="grip-ridges left" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span>
+                </div>
+                <div class="grip-ridges right" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span>
+                </div>
+
+                <div class="speaker-grille" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span>
+                </div>
+
+                <div class="chassis-top-meta">
+                  <span class="status-led online" id="led-C" aria-hidden="true"></span>
+                  <span class="chassis-model">FIELDLINK</span>
+                </div>
+
+                <div class="oled-screen" id="oled-C">
+                  <div class="oled-header">
+                    <span class="oled-id">FL-C03</span>
+                    <div class="rssi-bars" id="rssi-C" aria-hidden="true">
+                      <span class="bar b1 active"></span>
+                      <span class="bar b2 active"></span>
+                      <span class="bar b3 active"></span>
+                      <span class="bar b4 active"></span>
+                    </div>
+                  </div>
+                  <div class="oled-status" id="oled-status-C">READY</div>
+                </div>
+
+                <div class="tactile-keypad" aria-hidden="true">
+                  <span class="key-btn"></span>
+                  <span class="key-btn center"></span>
+                  <span class="key-btn"></span>
+                </div>
+              </div>
+
+              <div class="node-meta">
+                <div class="node-title-line">
+                  <span class="node-name">Node C</span>
+                  <span class="power-chip online" id="power-chip-C">ON</span>
+                </div>
+                <span class="role-badge role-receiver" id="badge-C">RECEIVER</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Transmission Controls, Status & Inbox -->
+        <section class="glass-panel controls-card" aria-label="Transmission Controls and Receiver Inbox">
+          <div class="controls-grid">
+            <div class="field-group">
+              <label class="field-label" for="sender-select">MESSAGE FROM</label>
+              <select id="sender-select" class="field-select">
+                <option value="A" selected>Node A (FL-A01)</option>
+                <option value="B">Node B (FL-B02)</option>
+                <option value="C">Node C (FL-C03)</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="receiver-select">SEND TO</label>
+              <select id="receiver-select" class="field-select">
+                <option value="C" selected>Node C (FL-C03)</option>
+                <option value="B">Node B (FL-B02)</option>
+                <option value="A">Node A (FL-A01)</option>
+              </select>
+            </div>
+
+            <div class="field-group field-message">
+              <div class="label-with-counter">
+                <label class="field-label" for="message-input">TEXT MESSAGE</label>
+                <span class="char-counter" id="char-counter">34 / 90</span>
+              </div>
+              <input
+                type="text"
+                id="message-input"
+                class="field-input"
+                maxlength="90"
+                value="Team reached checkpoint. All safe."
+                placeholder="Enter short LoRa text message (max 90 chars)..."
+                autocomplete="off"
+              />
+            </div>
+          </div>
+
+          <div class="actions-row">
+            <button type="button" id="send-btn" class="btn btn-primary">
+              <span>&#10148; Send message</span>
+            </button>
+            <button type="button" id="toggle-direct-btn" class="btn btn-toggle active" aria-pressed="true">
+              Direct A &harr; C: ON
+            </button>
+            <button type="button" id="toggle-relay-btn" class="btn btn-toggle active" aria-pressed="true">
+              Relay node B: ON
+            </button>
+            <button type="button" id="reset-btn" class="btn btn-secondary">
+              Reset demo
+            </button>
+          </div>
+
+          <!-- Live Status Bar -->
+          <div class="live-status-bar" id="live-status-bar" role="status" aria-live="polite">
+            <span class="status-dot green" id="status-dot" aria-hidden="true"></span>
+            <span class="status-text" id="status-text">
+              System ready. Nodes FL-A01, FL-B02, and FL-C03 online on 868/915 MHz.
+            </span>
+          </div>
+
+          <!-- Receiver Inbox -->
+          <div class="inbox-box" id="inbox-box">
+            <div class="inbox-header">
+              <span class="inbox-title">LATEST MESSAGE / RECEIVER INBOX</span>
+              <span class="inbox-badge idle" id="inbox-badge">AWAITING TX</span>
+            </div>
+            <div class="inbox-body" id="inbox-body">
+              <p class="inbox-empty">
+                No packets received yet. Configure a route above and click <strong>Send message</strong> to simulate LoRa transmission.
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Sidebar: Live Network Metrics & Packet / Event Log -->
+      <aside class="right-sidebar" aria-label="Network Telemetry and Event Log">
+        <!-- Live Network Metrics -->
+        <section class="glass-panel metrics-card">
+          <div class="panel-header compact">
+            <span class="panel-label">LIVE NETWORK METRICS</span>
+            <span class="telemetry-chip">TELEMETRY</span>
+          </div>
+          <div class="metrics-grid">
+            <div class="metric-tile">
+              <span class="metric-label">Messages sent</span>
+              <span class="metric-value cyan" id="metric-sent">0</span>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-label">Delivered</span>
+              <span class="metric-value green" id="metric-delivered">0</span>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-label">Relay forwards</span>
+              <span class="metric-value amber" id="metric-relays">0</span>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-label">Delivery rate</span>
+              <span class="metric-value blue" id="metric-rate">0%</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Packet / Event Log -->
+        <section class="glass-panel log-card">
+          <div class="panel-header compact">
+            <span class="panel-label">PACKET / EVENT LOG</span>
+            <span class="log-live-badge" id="log-count">0 EVENTS</span>
+          </div>
+          <div class="terminal-log" id="event-log" role="log" aria-live="polite" aria-label="Packet and event log"></div>
+        </section>
+      </aside>
+    </main>
+
+    <!-- Bottom Informational Cards -->
+    <section class="info-cards-grid" aria-label="Simulation Guide and Hardware Research Parameters">
+      <article class="glass-panel info-card">
+        <h2 class="info-card-title">HOW THE DEMO WORKS</h2>
+        <ol class="steps-list">
+          <li>
+            <span class="step-num">1</span>
+            <div>
+              <strong>Select endpoints &amp; payload:</strong> Choose <code>MESSAGE FROM</code> and <code>SEND TO</code> nodes and compose a short text message (up to 90 characters).
+            </div>
+          </li>
+          <li>
+            <span class="step-num">2</span>
+            <div>
+              <strong>Simulate RF links &amp; power outages:</strong> Toggle <code>Direct A &harr; C</code> to break line-of-sight or click any handheld node on the canvas (or <code>Relay node B</code>) to power it OFF.
+            </div>
+          </li>
+          <li>
+            <span class="step-num">3</span>
+            <div>
+              <strong>Watch routing &amp; link-layer ACK:</strong> Click <strong>Send message</strong> to animate either the direct Bezier LOS path or a 2-hop relay via <code>FL-B02</code>, followed by a green <code>ACK</code> return pulse.
+            </div>
+          </li>
+          <li>
+            <span class="step-num">4</span>
+            <div>
+              <strong>Inspect live telemetry:</strong> Review OLED status updates, delivery rate statistics, receiver inbox payloads, and color-coded terminal logs in real time.
+            </div>
+          </li>
+        </ol>
+      </article>
+
+      <article class="glass-panel info-card">
+        <h2 class="info-card-title">RESEARCH PARAMETERS TO TEST ON REAL HARDWARE</h2>
+        <div class="params-grid">
+          <div class="param-item">
+            <span class="param-tag cyan">PDR</span>
+            <div>
+              <strong>Packet Delivery Ratio:</strong> Measure successful vs. dropped frames across payload lengths, Spreading Factors (SF7–SF12), and bandwidths (125/250 kHz).
+            </div>
+          </div>
+          <div class="param-item">
+            <span class="param-tag blue">LATENCY</span>
+            <div>
+              <strong>End-to-End Latency:</strong> Benchmark Time-on-Air (ToA), relay store-and-forward turnaround delay, and link-layer <code>ACK</code> round-trip times.
+            </div>
+          </div>
+          <div class="param-item">
+            <span class="param-tag amber">HOPS</span>
+            <div>
+              <strong>Relay Hops &amp; Link Availability:</strong> Evaluate multi-hop forwarding overhead, listen-before-talk collisions, and failover when relay nodes drop offline.
+            </div>
+          </div>
+          <div class="param-item">
+            <span class="param-tag green">FIELD</span>
+            <div>
+              <strong>Range, Obstruction &amp; Battery:</strong> Profile RSSI/SNR attenuation across urban, foliage, and terrain barriers alongside TX/RX and sleep current draw.
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Footer Disclaimer -->
+    <footer class="footer-note">
+      <p>
+        <strong>Simulation Notice:</strong> This application is a browser-based logical simulation built for demonstration and presentation purposes. Real-world RF link budgets, interference, range, latency, and power metrics must be empirically collected on the physical FIELDLINK hardware prototype.
+      </p>
+    </footer>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
