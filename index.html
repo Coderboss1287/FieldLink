@@ -10,7 +10,1587 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css" />
+  <style>
+    :root {
+      --bg-base: #07101e;
+      --panel-primary: rgba(15, 28, 46, 0.88);
+      --panel-secondary: rgba(19, 35, 57, 0.84);
+      --panel-border: #233853;
+      --panel-border-bright: #335278;
+
+      --cyan: #55e0d0;
+      --blue: #42a5ff;
+      --green: #53d69a;
+      --amber: #ffc766;
+      --red: #ff7185;
+
+      --text-primary: #eef6ff;
+      --text-secondary: #9cb6d4;
+      --text-muted: #6c87a8;
+
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace;
+
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      background:
+        radial-gradient(circle at 14% 8%, rgba(66, 165, 255, 0.14), transparent 38%),
+        radial-gradient(circle at 86% 14%, rgba(85, 224, 208, 0.11), transparent 40%),
+        radial-gradient(circle at 50% 88%, rgba(66, 165, 255, 0.08), transparent 46%),
+        var(--bg-base);
+      background-attachment: fixed;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 20px 22px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .glass-panel {
+      background: linear-gradient(155deg, var(--panel-secondary), var(--panel-primary));
+      border: 1px solid var(--panel-border);
+      border-radius: var(--radius-lg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow:
+        0 14px 36px rgba(2, 8, 18, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+
+    /* 1. Top Header Bar & Hero Section */
+    .topbar {
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      color: #051320;
+      font-weight: 800;
+      font-size: 1.35rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow:
+        0 0 20px rgba(85, 224, 208, 0.35),
+        inset 0 1px 1px rgba(255, 255, 255, 0.45);
+    }
+
+    .brand-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .eyebrow-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--cyan);
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
+    }
+
+    .brand-divider {
+      color: var(--text-muted);
+    }
+
+    .brand-subtitle {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(8, 22, 38, 0.78);
+      border: 1px solid #25445f;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: #c8f5e5;
+    }
+
+    .pulse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .pulse-dot::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 1.5px solid var(--green);
+      animation: pulseRing 1.9s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+    }
+
+    @keyframes pulseRing {
+      0% {
+        transform: scale(0.75);
+        opacity: 0.85;
+      }
+      100% {
+        transform: scale(1.85);
+        opacity: 0;
+      }
+    }
+
+    .hero-section {
+      padding: 4px 4px 2px;
+    }
+
+    .hero-heading {
+      margin: 0 0 6px;
+      font-size: clamp(1.5rem, 2.5vw, 2.05rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(95deg, #ffffff 30%, #98d8ff 72%, var(--cyan) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-description {
+      margin: 0;
+      max-width: 780px;
+      font-size: 0.96rem;
+      color: var(--text-secondary);
+    }
+
+    /* Main Workspace Grid */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.68fr) minmax(330px, 1fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .left-column {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    .right-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .panel-header.compact {
+      margin-bottom: 14px;
+    }
+
+    .panel-title-group {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .panel-label {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--cyan);
+    }
+
+    .panel-subhint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .legend-strip {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+    }
+
+    .legend-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+    .legend-dot.cyan { background: var(--cyan); box-shadow: 0 0 6px var(--cyan); }
+    .legend-dot.amber { background: var(--amber); box-shadow: 0 0 6px var(--amber); }
+    .legend-dot.green { background: var(--green); box-shadow: 0 0 6px var(--green); }
+    .legend-dot.dim { background: #4d6b8f; }
+
+    /* 2. Interactive 3-Node Topology Canvas & Transceivers */
+    .topology-card {
+      padding: 16px 18px 18px;
+    }
+
+    .topology-canvas {
+      position: relative;
+      height: 335px;
+      width: 100%;
+      border-radius: var(--radius-md);
+      border: 1px solid #1d324d;
+      overflow: hidden;
+      background-color: #071222;
+      background-image:
+        radial-gradient(circle at 50% 48%, rgba(66, 165, 255, 0.08), transparent 68%),
+        linear-gradient(to right, rgba(66, 165, 255, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(66, 165, 255, 0.055) 1px, transparent 1px);
+      background-size: 100% 100%, 28px 28px, 28px 28px;
+      box-shadow: inset 0 0 40px rgba(2, 7, 16, 0.85);
+    }
+
+    .topology-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .radio-link-glow {
+      fill: none;
+      stroke: var(--cyan);
+      stroke-width: 7;
+      stroke-linecap: round;
+      opacity: 0.14;
+      transition: stroke 0.25s ease, opacity 0.25s ease;
+    }
+
+    .radio-link-glow.disabled {
+      opacity: 0;
+    }
+
+    .radio-link-glow.transmitting {
+      stroke: var(--amber);
+      opacity: 0.28;
+    }
+
+    .radio-link-glow.ack {
+      stroke: var(--green);
+      opacity: 0.28;
+    }
+
+    .radio-link {
+      fill: none;
+      stroke: var(--cyan);
+      stroke-width: 2.3;
+      stroke-linecap: round;
+      opacity: 0.9;
+      filter: url(#glow-cyan);
+      transition: stroke 0.25s ease, opacity 0.25s ease, stroke-width 0.25s ease;
+    }
+
+    .radio-link.disabled {
+      stroke: #466284;
+      stroke-dasharray: 6 6;
+      stroke-width: 1.8;
+      opacity: 0.38;
+      filter: none;
+    }
+
+    .radio-link.transmitting {
+      stroke: var(--amber);
+      stroke-dasharray: none;
+      stroke-width: 3.1;
+      opacity: 1;
+      filter: url(#glow-amber);
+    }
+
+    .radio-link.ack {
+      stroke: var(--green);
+      stroke-dasharray: none;
+      stroke-width: 2.9;
+      opacity: 1;
+      filter: url(#glow-green);
+    }
+
+    .svg-label-group {
+      transition: opacity 0.25s ease;
+    }
+
+    .svg-label-group.disabled {
+      opacity: 0.42;
+    }
+
+    .svg-label-bg {
+      fill: rgba(7, 18, 34, 0.9);
+      stroke: #213a58;
+      stroke-width: 1;
+    }
+
+    .svg-label-text {
+      font-family: var(--font-mono);
+      font-size: 9.2px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      fill: #a7d8ea;
+    }
+
+    .svg-label-group.transmitting .svg-label-bg {
+      stroke: rgba(255, 199, 102, 0.65);
+    }
+
+    .svg-label-group.transmitting .svg-label-text {
+      fill: var(--amber);
+    }
+
+    .svg-label-group.ack .svg-label-bg {
+      stroke: rgba(83, 214, 154, 0.65);
+    }
+
+    .svg-label-group.ack .svg-label-text {
+      fill: var(--green);
+    }
+
+    .active-route-path {
+      fill: none;
+      stroke-width: 3.4;
+      stroke-linecap: round;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .active-route-path.tx {
+      stroke: var(--amber);
+      opacity: 0.95;
+      filter: url(#glow-amber);
+    }
+
+    .active-route-path.ack {
+      stroke: var(--green);
+      opacity: 0.95;
+      filter: url(#glow-green);
+    }
+
+    .active-route-path.drop {
+      stroke: var(--red);
+      stroke-dasharray: 5 5;
+      opacity: 0.88;
+    }
+
+    .packet-halo {
+      fill: rgba(255, 199, 102, 0.28);
+      transform-origin: 0 0;
+      animation: packetPulse 0.75s ease-in-out infinite alternate;
+    }
+
+    .packet-core {
+      fill: var(--amber);
+      stroke: #fff7e6;
+      stroke-width: 1.8;
+      filter: url(#glow-amber);
+    }
+
+    .packet-group.mode-ack .packet-halo {
+      fill: rgba(83, 214, 154, 0.28);
+    }
+
+    .packet-group.mode-ack .packet-core {
+      fill: var(--green);
+      stroke: #e9fff5;
+      filter: url(#glow-green);
+    }
+
+    .packet-group.mode-drop .packet-halo {
+      fill: rgba(255, 113, 133, 0.3);
+    }
+
+    .packet-group.mode-drop .packet-core {
+      fill: var(--red);
+      stroke: #ffeef1;
+    }
+
+    #packet-tag-bg {
+      fill: rgba(11, 23, 39, 0.95);
+      stroke: var(--amber);
+      stroke-width: 1;
+    }
+
+    #packet-tag-text {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 700;
+      fill: var(--amber);
+      letter-spacing: 0.04em;
+    }
+
+    .packet-group.mode-ack #packet-tag-bg {
+      stroke: var(--green);
+    }
+
+    .packet-group.mode-ack #packet-tag-text {
+      fill: var(--green);
+    }
+
+    .packet-group.mode-drop #packet-tag-bg {
+      stroke: var(--red);
+    }
+
+    .packet-group.mode-drop #packet-tag-text {
+      fill: var(--red);
+    }
+
+    @keyframes packetPulse {
+      from { transform: scale(0.82); opacity: 0.55; }
+      to { transform: scale(1.38); opacity: 0.16; }
+    }
+
+    /* Node Positioning */
+    .node-unit {
+      position: absolute;
+      top: 64px;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 2;
+      cursor: pointer;
+      user-select: none;
+      outline: none;
+      transition: transform 0.2s ease;
+    }
+
+    #node-A { left: 17%; }
+    #node-B { left: 50%; }
+    #node-C { left: 83%; }
+
+    .node-unit:hover {
+      transform: translateX(-50%) translateY(-2px);
+    }
+
+    .node-unit:focus-visible .transceiver-chassis {
+      box-shadow:
+        0 0 0 2px var(--cyan),
+        0 12px 24px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Precision SMA Antenna Assembly */
+    .antenna-assembly {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 44px;
+    }
+
+    .antenna-tip {
+      width: 6px;
+      height: 5px;
+      border-radius: 3px 3px 1px 1px;
+      background: linear-gradient(90deg, #324966, #6d89ab, #253852);
+      border: 1px solid #486487;
+    }
+
+    .antenna-mast {
+      width: 4px;
+      height: 29px;
+      background: linear-gradient(90deg, #273950, #7c97b8 45%, #1d2c40);
+      border-left: 1px solid rgba(255, 255, 255, 0.14);
+      border-right: 1px solid rgba(0, 0, 0, 0.45);
+    }
+
+    .sma-base {
+      width: 13px;
+      height: 10px;
+      border-radius: 2px 2px 1px 1px;
+      background: linear-gradient(90deg, #8e6715, #f5cd68 42%, #c99728 70%, #7a550d);
+      border: 1px solid #d4a63b;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Expanding RF Wave Rings */
+    .rf-waves {
+      position: absolute;
+      top: 4px;
+      left: 50%;
+      width: 64px;
+      height: 64px;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .rf-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1.8px solid var(--amber);
+      opacity: 0;
+      transform: scale(0.18);
+      will-change: transform, opacity;
+    }
+
+    .node-unit.is-tx .rf-ring {
+      border-color: var(--amber);
+      animation: rfExpand 1.05s cubic-bezier(0.18, 0.65, 0.3, 1) infinite;
+    }
+
+    .node-unit.is-ack .rf-ring {
+      border-color: var(--green);
+      animation: rfExpand 0.85s cubic-bezier(0.18, 0.65, 0.3, 1) infinite;
+    }
+
+    .node-unit.is-tx .rf-ring.r2,
+    .node-unit.is-ack .rf-ring.r2 {
+      animation-delay: 0.32s;
+    }
+
+    .node-unit.is-tx .rf-ring.r3,
+    .node-unit.is-ack .rf-ring.r3 {
+      animation-delay: 0.64s;
+    }
+
+    @keyframes rfExpand {
+      0% {
+        transform: scale(0.18);
+        opacity: 0.92;
+      }
+      100% {
+        transform: scale(1);
+        opacity: 0;
+      }
+    }
+
+    /* Rugged Handheld Chassis */
+    .transceiver-chassis {
+      position: relative;
+      width: 96px;
+      height: 142px;
+      padding: 8px 8px 9px;
+      border-radius: 13px 13px 16px 16px;
+      background: linear-gradient(168deg, #21354f 0%, #122135 45%, #0c1727 100%);
+      border: 1px solid #355275;
+      box-shadow:
+        0 14px 26px rgba(1, 6, 15, 0.72),
+        inset 0 1px 1px rgba(255, 255, 255, 0.14),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: space-between;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease, filter 0.25s ease;
+    }
+
+    .node-unit:hover .transceiver-chassis {
+      border-color: #4f79a8;
+    }
+
+    .node-unit.is-tx .transceiver-chassis {
+      border-color: rgba(255, 199, 102, 0.85);
+      box-shadow:
+        0 0 22px rgba(255, 199, 102, 0.24),
+        0 14px 26px rgba(1, 6, 15, 0.75);
+    }
+
+    .node-unit.is-rx .transceiver-chassis {
+      border-color: rgba(83, 214, 154, 0.85);
+      box-shadow:
+        0 0 22px rgba(83, 214, 154, 0.22),
+        0 14px 26px rgba(1, 6, 15, 0.75);
+    }
+
+    .node-unit.is-offline .transceiver-chassis {
+      opacity: 0.62;
+      filter: saturate(0.45);
+      border-color: #29384d;
+    }
+
+    /* Side PTT Button & Grip Ridges */
+    .ptt-button {
+      position: absolute;
+      left: -5px;
+      top: 34px;
+      width: 5px;
+      height: 28px;
+      border-radius: 3px 0 0 3px;
+      background: linear-gradient(180deg, #4b6e96, #283f5b);
+      border: 1px solid #5982ae;
+      border-right: none;
+      transition: background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .node-unit.is-tx .ptt-button {
+      background: linear-gradient(180deg, #ffd78a, #e89b2d);
+      border-color: var(--amber);
+      box-shadow: -2px 0 8px rgba(255, 199, 102, 0.65);
+    }
+
+    .grip-ridges {
+      position: absolute;
+      bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .grip-ridges.left { left: -3px; }
+    .grip-ridges.right { right: -3px; }
+
+    .grip-ridges span {
+      width: 3px;
+      height: 6px;
+      border-radius: 1px;
+      background: #2b425e;
+    }
+
+    /* Top Speaker Grille */
+    .speaker-grille {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5px;
+      padding: 0 12px;
+    }
+
+    .speaker-grille span {
+      height: 2px;
+      border-radius: 999px;
+      background: #07101c;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    /* LED + Branding */
+    .chassis-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 3px;
+    }
+
+    .status-led {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 7px var(--green);
+      transition: background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .status-led.online {
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+    }
+
+    .status-led.tx {
+      background: var(--amber);
+      box-shadow: 0 0 10px var(--amber);
+    }
+
+    .status-led.offline {
+      background: var(--red);
+      box-shadow: 0 0 6px rgba(255, 113, 133, 0.55);
+    }
+
+    .chassis-model {
+      font-family: var(--font-mono);
+      font-size: 0.5rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #7da0c7;
+    }
+
+    /* Backlit OLED Screen */
+    .oled-screen {
+      height: 52px;
+      border-radius: 6px;
+      padding: 5px 6px;
+      background: radial-gradient(circle at 50% 35%, #0c273c, #040d17 85%);
+      border: 1px solid #1e4b6a;
+      box-shadow:
+        inset 0 0 12px rgba(85, 224, 208, 0.14),
+        0 1px 0 rgba(255, 255, 255, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .node-unit.is-offline .oled-screen {
+      background: #050a12;
+      border-color: #1f2b3b;
+      box-shadow: none;
+    }
+
+    .oled-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .oled-id {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: #9be7ff;
+      letter-spacing: 0.03em;
+    }
+
+    .node-unit.is-offline .oled-id {
+      color: #5b6e85;
+    }
+
+    .rssi-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 1.5px;
+      height: 11px;
+    }
+
+    .rssi-bars .bar {
+      width: 2.5px;
+      border-radius: 1px;
+      background: #1c354c;
+      transition: background 0.25s ease;
+    }
+
+    .rssi-bars .b1 { height: 3px; }
+    .rssi-bars .b2 { height: 5px; }
+    .rssi-bars .b3 { height: 8px; }
+    .rssi-bars .b4 { height: 11px; }
+
+    .rssi-bars .bar.active {
+      background: var(--cyan);
+      box-shadow: 0 0 4px rgba(85, 224, 208, 0.55);
+    }
+
+    .oled-status {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--cyan);
+      text-align: center;
+      text-shadow: 0 0 8px rgba(85, 224, 208, 0.45);
+    }
+
+    .oled-status.tx {
+      color: var(--amber);
+      text-shadow: 0 0 9px rgba(255, 199, 102, 0.6);
+    }
+
+    .oled-status.rx {
+      color: var(--green);
+      text-shadow: 0 0 9px rgba(83, 214, 154, 0.6);
+    }
+
+    .oled-status.offline {
+      color: var(--red);
+      text-shadow: none;
+      opacity: 0.85;
+    }
+
+    /* 3-Button Tactile Keypad */
+    .tactile-keypad {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr 1fr;
+      gap: 5px;
+      padding: 0 3px;
+    }
+
+    .key-btn {
+      height: 12px;
+      border-radius: 3px;
+      background: linear-gradient(180deg, #273e5c, #152438);
+      border: 1px solid #38577b;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .key-btn.center {
+      background: linear-gradient(180deg, #2f4d73, #192d47);
+      border-color: #466c99;
+    }
+
+    /* Node Metadata & Role Badges Below Chassis */
+    .node-meta {
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .node-title-line {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .node-name {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .power-chip {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+      letter-spacing: 0.04em;
+    }
+
+    .power-chip.online {
+      background: rgba(83, 214, 154, 0.14);
+      color: var(--green);
+      border: 1px solid rgba(83, 214, 154, 0.35);
+    }
+
+    .power-chip.offline {
+      background: rgba(255, 113, 133, 0.14);
+      color: var(--red);
+      border: 1px solid rgba(255, 113, 133, 0.38);
+    }
+
+    .role-badge {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .role-badge.role-sender {
+      background: rgba(66, 165, 255, 0.16);
+      color: #7cc4ff;
+      border: 1px solid rgba(66, 165, 255, 0.45);
+    }
+
+    .role-badge.role-relay {
+      background: rgba(255, 199, 102, 0.15);
+      color: var(--amber);
+      border: 1px solid rgba(255, 199, 102, 0.45);
+    }
+
+    .role-badge.role-receiver {
+      background: rgba(83, 214, 154, 0.15);
+      color: var(--green);
+      border: 1px solid rgba(83, 214, 154, 0.45);
+    }
+
+    .role-badge.role-standby {
+      background: rgba(108, 135, 168, 0.14);
+      color: var(--text-secondary);
+      border: 1px solid rgba(108, 135, 168, 0.32);
+    }
+
+    .role-badge.role-conflict {
+      background: rgba(255, 113, 133, 0.16);
+      color: var(--red);
+      border: 1px solid rgba(255, 113, 133, 0.45);
+    }
+
+    /* 3. Transmission Controls, Status & Inbox */
+    .controls-card {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 2fr;
+      gap: 12px;
+      align-items: end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .label-with-counter {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .field-label {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--text-secondary);
+    }
+
+    .char-counter {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      color: var(--text-muted);
+    }
+
+    .field-select,
+    .field-input {
+      width: 100%;
+      height: 41px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid #294263;
+      background: rgba(7, 16, 30, 0.85);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .field-select:focus,
+    .field-input:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(85, 224, 208, 0.14);
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      height: 40px;
+      padding: 0 16px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      color: #051320;
+      font-weight: 700;
+      box-shadow: 0 6px 20px rgba(66, 165, 255, 0.28);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      box-shadow: 0 8px 24px rgba(85, 224, 208, 0.42);
+      filter: brightness(1.06);
+    }
+
+    .btn-toggle {
+      background: rgba(10, 21, 38, 0.82);
+      border-color: #2b4567;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+
+    .btn-toggle.active {
+      background: rgba(85, 224, 208, 0.12);
+      border-color: rgba(85, 224, 208, 0.5);
+      color: var(--cyan);
+    }
+
+    .btn-toggle.off {
+      background: rgba(255, 113, 133, 0.1);
+      border-color: rgba(255, 113, 133, 0.4);
+      color: #ff9aa8;
+    }
+
+    .btn-toggle:hover:not(:disabled) {
+      border-color: var(--blue);
+    }
+
+    .btn-secondary {
+      margin-left: auto;
+      background: rgba(17, 32, 54, 0.9);
+      border-color: #2c4668;
+      color: var(--text-secondary);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      border-color: #4f75a3;
+      color: var(--text-primary);
+    }
+
+    /* Live Status Bar */
+    .live-status-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(7, 16, 30, 0.82);
+      border: 1px solid #1f3550;
+      font-size: 0.86rem;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .status-dot.green { background: var(--green); box-shadow: 0 0 8px var(--green); }
+    .status-dot.amber { background: var(--amber); box-shadow: 0 0 8px var(--amber); }
+    .status-dot.red { background: var(--red); box-shadow: 0 0 8px var(--red); }
+    .status-dot.cyan { background: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
+
+    .status-text {
+      color: var(--text-primary);
+    }
+
+    /* Receiver Inbox */
+    .inbox-box {
+      border-radius: 12px;
+      border: 1px solid #233a58;
+      background: rgba(6, 14, 26, 0.85);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .inbox-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .inbox-title {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--text-secondary);
+    }
+
+    .inbox-badge {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .inbox-badge.idle {
+      background: rgba(108, 135, 168, 0.15);
+      color: var(--text-muted);
+      border: 1px solid rgba(108, 135, 168, 0.3);
+    }
+
+    .inbox-badge.delivered {
+      background: rgba(83, 214, 154, 0.15);
+      color: var(--green);
+      border: 1px solid rgba(83, 214, 154, 0.45);
+    }
+
+    .inbox-badge.dropped {
+      background: rgba(255, 113, 133, 0.16);
+      color: var(--red);
+      border: 1px solid rgba(255, 113, 133, 0.45);
+    }
+
+    .inbox-empty {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .inbox-message-card {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .inbox-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+    }
+
+    .inbox-pkt {
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    .inbox-payload {
+      margin: 0;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: rgba(15, 31, 51, 0.75);
+      border-left: 3px solid var(--green);
+      font-size: 0.94rem;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    .inbox-payload.dropped {
+      border-left-color: var(--red);
+      background: rgba(45, 16, 28, 0.42);
+      color: #ffc2cb;
+    }
+
+    /* 5. Right Sidebar: Live Metrics & Packet / Event Log */
+    .metrics-card {
+      padding: 16px 18px 18px;
+    }
+
+    .telemetry-chip,
+    .log-live-badge {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(66, 165, 255, 0.12);
+      color: var(--blue);
+      border: 1px solid rgba(66, 165, 255, 0.35);
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .metric-tile {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(7, 16, 30, 0.78);
+      border: 1px solid #203551;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .metric-label {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+    }
+
+    .metric-value {
+      font-family: var(--font-mono);
+      font-size: 1.55rem;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .metric-value.cyan { color: var(--cyan); }
+    .metric-value.green { color: var(--green); }
+    .metric-value.amber { color: var(--amber); }
+    .metric-value.blue { color: var(--blue); }
+
+    .log-card {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 360px;
+    }
+
+    .terminal-log {
+      flex: 1;
+      height: 410px;
+      min-height: 300px;
+      max-height: 465px;
+      overflow-y: auto;
+      padding: 12px;
+      border-radius: 11px;
+      background: #050c17;
+      border: 1px solid #1c314b;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      line-height: 1.55;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .terminal-log::-webkit-scrollbar {
+      width: 7px;
+    }
+
+    .terminal-log::-webkit-scrollbar-track {
+      background: #06101f;
+    }
+
+    .terminal-log::-webkit-scrollbar-thumb {
+      background: #233b59;
+      border-radius: 999px;
+    }
+
+    .log-entry {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      word-break: break-word;
+    }
+
+    .log-time {
+      color: #557091;
+      flex-shrink: 0;
+    }
+
+    .log-tag {
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .log-msg {
+      color: #c8dcf2;
+    }
+
+    /* Color-coded log tags */
+    .tag-SYSTEM { color: #8cb4e0; }
+    .tag-NETWORK { color: var(--cyan); }
+    .tag-RADIO { color: var(--blue); }
+    .tag-TX { color: var(--amber); }
+    .tag-RELAY { color: #ffad42; }
+    .tag-RX { color: var(--green); }
+    .tag-ACK { color: #6ef0b4; }
+    .tag-DROP { color: var(--red); }
+    .tag-POWER { color: #d39bff; }
+    .tag-CONFIG { color: #75d8ff; }
+
+    /* 6. Bottom Informational Cards & Footer Note */
+    .info-cards-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .info-card {
+      padding: 18px 20px;
+    }
+
+    .info-card-title {
+      margin: 0 0 14px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      color: var(--cyan);
+    }
+
+    .steps-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .steps-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+    }
+
+    .steps-list strong,
+    .params-grid strong {
+      color: var(--text-primary);
+    }
+
+    .steps-list code,
+    .params-grid code {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--cyan);
+      background: rgba(85, 224, 208, 0.09);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: rgba(66, 165, 255, 0.16);
+      border: 1px solid rgba(66, 165, 255, 0.42);
+      color: #82c8ff;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .params-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .param-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+    }
+
+    .param-tag {
+      min-width: 64px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 3px 6px;
+      border-radius: 6px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .param-tag.cyan {
+      background: rgba(85, 224, 208, 0.14);
+      color: var(--cyan);
+      border: 1px solid rgba(85, 224, 208, 0.35);
+    }
+
+    .param-tag.blue {
+      background: rgba(66, 165, 255, 0.14);
+      color: #7cc4ff;
+      border: 1px solid rgba(66, 165, 255, 0.38);
+    }
+
+    .param-tag.amber {
+      background: rgba(255, 199, 102, 0.14);
+      color: var(--amber);
+      border: 1px solid rgba(255, 199, 102, 0.38);
+    }
+
+    .param-tag.green {
+      background: rgba(83, 214, 154, 0.14);
+      color: var(--green);
+      border: 1px solid rgba(83, 214, 154, 0.38);
+    }
+
+    .footer-note {
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid #1d3149;
+      background: rgba(9, 19, 34, 0.72);
+      text-align: center;
+    }
+
+    .footer-note p {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .footer-note strong {
+      color: var(--text-secondary);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1060px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .terminal-log {
+        height: 300px;
+        min-height: 240px;
+      }
+
+      .info-cards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .app-shell {
+        padding: 14px 12px 24px;
+      }
+
+      .controls-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .field-message {
+        grid-column: 1 / -1;
+      }
+
+      .btn-secondary {
+        margin-left: 0;
+      }
+
+      .transceiver-chassis {
+        width: 78px;
+        height: 132px;
+        padding: 7px 6px 8px;
+      }
+
+      .oled-screen {
+        height: 48px;
+        padding: 4px 5px;
+      }
+
+      .oled-id {
+        font-size: 0.56rem;
+      }
+
+      .oled-status {
+        font-size: 0.65rem;
+      }
+
+      .svg-label-text {
+        font-size: 7.5px;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .topbar {
+        padding: 12px 14px;
+      }
+
+      .status-pill {
+        font-size: 0.64rem;
+        padding: 6px 10px;
+      }
+
+      .topology-card {
+        padding: 14px 12px 16px;
+      }
+
+      .controls-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .transceiver-chassis {
+        width: 68px;
+        height: 124px;
+      }
+
+      .node-unit {
+        top: 72px;
+      }
+
+      .antenna-assembly {
+        height: 38px;
+      }
+
+      .antenna-mast {
+        height: 23px;
+      }
+
+      .role-badge {
+        font-size: 0.57rem;
+        padding: 2px 6px;
+      }
+
+      .svg-label-text {
+        font-size: 6.4px;
+        letter-spacing: 0.03em;
+      }
+    }
+  </style>
 </head>
 <body>
   <div class="app-shell">
@@ -62,7 +1642,7 @@
 
           <div class="topology-canvas" id="topology-canvas">
             <!-- Dynamic SVG Radio Links & Packet Overlay -->
-            <svg class="topology-svg" id="topology-svg" aria-hidden="true">
+            <svg class="topology-svg" id="topology-svg" viewBox="0 0 700 335" aria-hidden="true">
               <defs>
                 <filter id="glow-cyan" x="-30%" y="-30%" width="160%" height="160%">
                   <feGaussianBlur stdDeviation="3.5" result="blur" />
@@ -88,31 +1668,31 @@
               </defs>
 
               <!-- Curved Quadratic Bezier Direct Link A <-> C -->
-              <path id="link-ac-glow" class="radio-link-glow" d="" />
-              <path id="link-ac" class="radio-link link-direct" d="" />
+              <path id="link-ac-glow" class="radio-link-glow" d="M 119 162 Q 350 -88 581 162" />
+              <path id="link-ac" class="radio-link link-direct" d="M 119 162 Q 350 -88 581 162" />
               <g id="label-ac-group" class="svg-label-group">
-                <rect id="label-ac-bg" class="svg-label-bg" rx="9" ry="9" />
-                <text id="label-ac-text" class="svg-label-text" text-anchor="middle" dominant-baseline="central">
+                <rect id="label-ac-bg" class="svg-label-bg" rx="9" ry="9" x="242" y="9" width="216" height="19" />
+                <text id="label-ac-text" class="svg-label-text" x="350" y="19" text-anchor="middle" dominant-baseline="central">
                   DIRECT LINK (LOS · WITHIN RANGE)
                 </text>
               </g>
 
               <!-- Straight Multi-Hop Relay Segment A <-> B -->
-              <path id="link-ab-glow" class="radio-link-glow" d="" />
-              <path id="link-ab" class="radio-link link-hop" d="" />
+              <path id="link-ab-glow" class="radio-link-glow" d="M 119 162 L 350 162" />
+              <path id="link-ab" class="radio-link link-hop" d="M 119 162 L 350 162" />
               <g id="label-ab-group" class="svg-label-group">
-                <rect id="label-ab-bg" class="svg-label-bg" rx="7" ry="7" />
-                <text id="label-ab-text" class="svg-label-text" text-anchor="middle" dominant-baseline="central">
+                <rect id="label-ab-bg" class="svg-label-bg" rx="7" ry="7" x="164" y="173" width="141" height="18" />
+                <text id="label-ab-text" class="svg-label-text" x="234.5" y="182" text-anchor="middle" dominant-baseline="central">
                   MULTI-HOP RELAY PATH
                 </text>
               </g>
 
               <!-- Straight Multi-Hop Relay Segment B <-> C -->
-              <path id="link-bc-glow" class="radio-link-glow" d="" />
-              <path id="link-bc" class="radio-link link-hop" d="" />
+              <path id="link-bc-glow" class="radio-link-glow" d="M 350 162 L 581 162" />
+              <path id="link-bc" class="radio-link link-hop" d="M 350 162 L 581 162" />
               <g id="label-bc-group" class="svg-label-group">
-                <rect id="label-bc-bg" class="svg-label-bg" rx="7" ry="7" />
-                <text id="label-bc-text" class="svg-label-text" text-anchor="middle" dominant-baseline="central">
+                <rect id="label-bc-bg" class="svg-label-bg" rx="7" ry="7" x="395" y="173" width="141" height="18" />
+                <text id="label-bc-text" class="svg-label-text" x="465.5" y="182" text-anchor="middle" dominant-baseline="central">
                   MULTI-HOP RELAY PATH
                 </text>
               </g>
@@ -120,8 +1700,8 @@
               <!-- Active Animated Route & Packet Layer -->
               <path id="active-route-path" class="active-route-path" d="" />
               <g id="packet-group" class="packet-group" style="display: none;">
-                <circle id="packet-halo" class="packet-halo" r="13" cx="0" cy="0" />
-                <circle id="packet-core" class="packet-core" r="6" cx="0" cy="0" />
+                <circle id="packetGlow" class="packet-halo" r="13" cx="0" cy="0" />
+                <circle id="packet" class="packet-core" r="6" cx="0" cy="0" />
                 <g id="packet-tag" transform="translate(0, -19)">
                   <rect id="packet-tag-bg" x="-30" y="-9" width="60" height="17" rx="5" />
                   <text id="packet-tag-text" x="0" y="0" text-anchor="middle" dominant-baseline="central">PKT-0001</text>
@@ -342,8 +1922,8 @@
         <section class="glass-panel controls-card" aria-label="Transmission Controls and Receiver Inbox">
           <div class="controls-grid">
             <div class="field-group">
-              <label class="field-label" for="sender-select">MESSAGE FROM</label>
-              <select id="sender-select" class="field-select">
+              <label class="field-label" for="sender">MESSAGE FROM</label>
+              <select id="sender" class="field-select">
                 <option value="A" selected>Node A (FL-A01)</option>
                 <option value="B">Node B (FL-B02)</option>
                 <option value="C">Node C (FL-C03)</option>
@@ -351,8 +1931,8 @@
             </div>
 
             <div class="field-group">
-              <label class="field-label" for="receiver-select">SEND TO</label>
-              <select id="receiver-select" class="field-select">
+              <label class="field-label" for="receiver">SEND TO</label>
+              <select id="receiver" class="field-select">
                 <option value="C" selected>Node C (FL-C03)</option>
                 <option value="B">Node B (FL-B02)</option>
                 <option value="A">Node A (FL-A01)</option>
@@ -361,12 +1941,12 @@
 
             <div class="field-group field-message">
               <div class="label-with-counter">
-                <label class="field-label" for="message-input">TEXT MESSAGE</label>
+                <label class="field-label" for="msg">TEXT MESSAGE</label>
                 <span class="char-counter" id="char-counter">34 / 90</span>
               </div>
               <input
                 type="text"
-                id="message-input"
+                id="msg"
                 class="field-input"
                 maxlength="90"
                 value="Team reached checkpoint. All safe."
@@ -377,7 +1957,7 @@
           </div>
 
           <div class="actions-row">
-            <button type="button" id="send-btn" class="btn btn-primary">
+            <button type="button" id="sendBtn" class="btn btn-primary">
               <span>&#10148; Send message</span>
             </button>
             <button type="button" id="toggle-direct-btn" class="btn btn-toggle active" aria-pressed="true">
@@ -405,7 +1985,7 @@
               <span class="inbox-title">LATEST MESSAGE / RECEIVER INBOX</span>
               <span class="inbox-badge idle" id="inbox-badge">AWAITING TX</span>
             </div>
-            <div class="inbox-body" id="inbox-body">
+            <div class="inbox-body" id="inbox">
               <p class="inbox-empty">
                 No packets received yet. Configure a route above and click <strong>Send message</strong> to simulate LoRa transmission.
               </p>
@@ -448,7 +2028,7 @@
             <span class="panel-label">PACKET / EVENT LOG</span>
             <span class="log-live-badge" id="log-count">0 EVENTS</span>
           </div>
-          <div class="terminal-log" id="event-log" role="log" aria-live="polite" aria-label="Packet and event log"></div>
+          <div class="terminal-log" id="log" role="log" aria-live="polite" aria-label="Packet and event log"></div>
         </section>
       </aside>
     </main>
@@ -524,6 +2104,1280 @@
     </footer>
   </div>
 
-  <script src="app.js" defer></script>
+  <script>
+    (() => {
+      'use strict';
+
+      const MAX_LOG_ENTRIES = 120;
+
+      // Fallback SVG viewBox geometry (700x335) when DOM bounding boxes return 0 on initial/hidden render
+      const DEFAULT_GEOMETRY = {
+        pA: { x: 119, y: 162, width: 96 },
+        pB: { x: 350, y: 162, width: 96 },
+        pC: { x: 581, y: 162, width: 96 },
+        ctrlX: 350,
+        ctrlY: 2 * 37 - 162,
+        apexY: 37,
+        canvasWidth: 700,
+        canvasHeight: 335,
+      };
+
+      const state = {
+        nodes: {
+          A: { id: 'A', deviceId: 'FL-A01', name: 'Node A', online: true, oledTemp: null },
+          B: { id: 'B', deviceId: 'FL-B02', name: 'Node B', online: true, oledTemp: null },
+          C: { id: 'C', deviceId: 'FL-C03', name: 'Node C', online: true, oledTemp: null },
+        },
+        directEnabled: true,
+        senderId: 'A',
+        receiverId: 'C',
+        packetCounter: 0,
+        metrics: {
+          sent: 0,
+          delivered: 0,
+          relays: 0,
+        },
+        busy: false,
+        runToken: 0,
+        logCount: 0,
+      };
+
+      let els = null;
+      let nodeEls = null;
+      let geometry = { ...DEFAULT_GEOMETRY };
+      const linkHighlights = { ab: null, bc: null, ac: null };
+
+      function cacheDom() {
+        els = {
+          canvas: document.getElementById('topology-canvas'),
+          svg: document.getElementById('topology-svg'),
+          linkAC: document.getElementById('link-ac'),
+          linkACGlow: document.getElementById('link-ac-glow'),
+          labelACGroup: document.getElementById('label-ac-group'),
+          labelACBg: document.getElementById('label-ac-bg'),
+          labelACText: document.getElementById('label-ac-text'),
+
+          linkAB: document.getElementById('link-ab'),
+          linkABGlow: document.getElementById('link-ab-glow'),
+          labelABGroup: document.getElementById('label-ab-group'),
+          labelABBg: document.getElementById('label-ab-bg'),
+          labelABText: document.getElementById('label-ab-text'),
+
+          linkBC: document.getElementById('link-bc'),
+          linkBCGlow: document.getElementById('link-bc-glow'),
+          labelBCGroup: document.getElementById('label-bc-group'),
+          labelBCBg: document.getElementById('label-bc-bg'),
+          labelBCText: document.getElementById('label-bc-text'),
+
+          activeRoutePath: document.getElementById('active-route-path'),
+          packetGroup: document.getElementById('packet-group'),
+          packetGlow: document.getElementById('packetGlow'),
+          packet: document.getElementById('packet'),
+          packetTag: document.getElementById('packet-tag'),
+          packetTagBg: document.getElementById('packet-tag-bg'),
+          packetTagText: document.getElementById('packet-tag-text'),
+
+          sender: document.getElementById('sender'),
+          receiver: document.getElementById('receiver'),
+          msg: document.getElementById('msg'),
+          charCounter: document.getElementById('char-counter'),
+          sendBtn: document.getElementById('sendBtn'),
+          toggleDirectBtn: document.getElementById('toggle-direct-btn'),
+          toggleRelayBtn: document.getElementById('toggle-relay-btn'),
+          resetBtn: document.getElementById('reset-btn'),
+
+          statusDot: document.getElementById('status-dot'),
+          statusText: document.getElementById('status-text'),
+          inboxBadge: document.getElementById('inbox-badge'),
+          inbox: document.getElementById('inbox'),
+
+          metricSent: document.getElementById('metric-sent'),
+          metricDelivered: document.getElementById('metric-delivered'),
+          metricRelays: document.getElementById('metric-relays'),
+          metricRate: document.getElementById('metric-rate'),
+
+          logCount: document.getElementById('log-count'),
+          log: document.getElementById('log'),
+        };
+
+        nodeEls = {};
+        ['A', 'B', 'C'].forEach((id) => {
+          nodeEls[id] = {
+            unit: document.getElementById(`node-${id}`),
+            chassis: document.getElementById(`chassis-${id}`),
+            led: document.getElementById(`led-${id}`),
+            rssi: document.getElementById(`rssi-${id}`),
+            oledStatus: document.getElementById(`oled-status-${id}`),
+            powerChip: document.getElementById(`power-chip-${id}`),
+            badge: document.getElementById(`badge-${id}`),
+          };
+        });
+      }
+
+      function nowTime() {
+        const d = new Date();
+        const pad = (n) => String(n).padStart(2, '0');
+        return `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+      }
+
+      function formatPacketId(num) {
+        return `PKT-${String(num).padStart(4, '0')}`;
+      }
+
+      function addLog(tag, message) {
+        state.logCount += 1;
+        const entry = document.createElement('div');
+        entry.className = 'log-entry';
+
+        const timeSpan = document.createElement('span');
+        timeSpan.className = 'log-time';
+        timeSpan.textContent = nowTime();
+
+        const tagSpan = document.createElement('span');
+        tagSpan.className = `log-tag tag-${tag}`;
+        tagSpan.textContent = `[${tag}]`;
+
+        const msgSpan = document.createElement('span');
+        msgSpan.className = 'log-msg';
+        msgSpan.textContent = message;
+
+        entry.append(timeSpan, tagSpan, msgSpan);
+        els.log.appendChild(entry);
+
+        while (els.log.children.length > MAX_LOG_ENTRIES) {
+          els.log.removeChild(els.log.firstChild);
+        }
+
+        els.log.scrollTop = els.log.scrollHeight;
+        els.logCount.textContent = `${state.logCount} ${state.logCount === 1 ? 'EVENT' : 'EVENTS'}`;
+      }
+
+      function setStatusBar(dotColor, message) {
+        els.statusDot.className = `status-dot ${dotColor}`;
+        els.statusText.textContent = message;
+      }
+
+      function getNodeRole(nodeId) {
+        const { senderId, receiverId } = state;
+        if (senderId === receiverId) {
+          if (nodeId === senderId) return { label: 'SENDER = RECEIVER', cls: 'role-conflict' };
+          if (nodeId === 'B') return { label: 'RELAY NODE', cls: 'role-relay' };
+          return { label: 'STANDBY', cls: 'role-standby' };
+        }
+        if (nodeId === senderId) return { label: 'SENDER', cls: 'role-sender' };
+        if (nodeId === receiverId) return { label: 'RECEIVER', cls: 'role-receiver' };
+
+        const isACPair =
+          (senderId === 'A' && receiverId === 'C') || (senderId === 'C' && receiverId === 'A');
+        if (nodeId === 'B' && isACPair) {
+          return { label: 'RELAY NODE', cls: 'role-relay' };
+        }
+        return { label: 'STANDBY', cls: 'role-standby' };
+      }
+
+      function computeRssiBars(nodeId) {
+        const node = state.nodes[nodeId];
+        if (!node.online) return 0;
+
+        let activePeers = 0;
+        if (nodeId === 'A') {
+          if (state.nodes.B.online) activePeers += 2;
+          if (state.directEnabled && state.nodes.C.online) activePeers += 2;
+        } else if (nodeId === 'B') {
+          if (state.nodes.A.online) activePeers += 2;
+          if (state.nodes.C.online) activePeers += 2;
+        } else if (nodeId === 'C') {
+          if (state.nodes.B.online) activePeers += 2;
+          if (state.directEnabled && state.nodes.A.online) activePeers += 2;
+        }
+        return activePeers === 0 ? 1 : Math.min(4, activePeers);
+      }
+
+      function renderNodes() {
+        ['A', 'B', 'C'].forEach((id) => {
+          const node = state.nodes[id];
+          const dom = nodeEls[id];
+          const role = getNodeRole(id);
+
+          dom.unit.classList.toggle('is-offline', !node.online);
+          dom.unit.setAttribute('aria-pressed', String(node.online));
+          dom.unit.setAttribute(
+            'aria-label',
+            `${node.name} ${node.deviceId}, ${node.online ? 'online' : 'offline'}, role ${role.label}, click to toggle power`
+          );
+
+          dom.powerChip.textContent = node.online ? 'ON' : 'OFF';
+          dom.powerChip.className = `power-chip ${node.online ? 'online' : 'offline'}`;
+
+          dom.badge.textContent = role.label;
+          dom.badge.className = `role-badge ${role.cls}`;
+
+          const barsCount = computeRssiBars(id);
+          const bars = dom.rssi.querySelectorAll('.bar');
+          bars.forEach((bar, idx) => {
+            bar.classList.toggle('active', idx < barsCount);
+          });
+
+          if (!node.online) {
+            dom.oledStatus.textContent = 'OFFLINE';
+            dom.oledStatus.className = 'oled-status offline';
+            dom.led.className = 'status-led offline';
+            dom.unit.classList.remove('is-tx', 'is-rx', 'is-ack');
+          } else if (node.oledTemp) {
+            dom.oledStatus.textContent = node.oledTemp.text;
+            dom.oledStatus.className = `oled-status ${node.oledTemp.mode}`;
+            dom.led.className = `status-led ${node.oledTemp.led || 'online'}`;
+          } else {
+            const idleText = role.label === 'RELAY NODE' ? 'RELAY' : 'READY';
+            dom.oledStatus.textContent = idleText;
+            dom.oledStatus.className = 'oled-status';
+            dom.led.className = 'status-led online';
+          }
+        });
+      }
+
+      function syncControlButtons() {
+        els.toggleDirectBtn.textContent = `Direct A \u2194 C: ${state.directEnabled ? 'ON' : 'OFF'}`;
+        els.toggleDirectBtn.classList.toggle('active', state.directEnabled);
+        els.toggleDirectBtn.classList.toggle('off', !state.directEnabled);
+        els.toggleDirectBtn.setAttribute('aria-pressed', String(state.directEnabled));
+
+        const relayOnline = state.nodes.B.online;
+        els.toggleRelayBtn.textContent = `Relay node B: ${relayOnline ? 'ON' : 'OFF'}`;
+        els.toggleRelayBtn.classList.toggle('active', relayOnline);
+        els.toggleRelayBtn.classList.toggle('off', !relayOnline);
+        els.toggleRelayBtn.setAttribute('aria-pressed', String(relayOnline));
+
+        els.sendBtn.disabled = state.busy;
+        els.sender.disabled = state.busy;
+        els.receiver.disabled = state.busy;
+      }
+
+      function renderMetrics() {
+        const { sent, delivered, relays } = state.metrics;
+        const rate = sent > 0 ? Math.round((delivered / sent) * 100) : 0;
+
+        els.metricSent.textContent = String(sent);
+        els.metricDelivered.textContent = String(delivered);
+        els.metricRelays.textContent = String(relays);
+        els.metricRate.textContent = `${rate}%`;
+      }
+
+      function isLinkActive(linkKey) {
+        if (linkKey === 'ab') return state.nodes.A.online && state.nodes.B.online;
+        if (linkKey === 'bc') return state.nodes.B.online && state.nodes.C.online;
+        if (linkKey === 'ac') return state.directEnabled && state.nodes.A.online && state.nodes.C.online;
+        return false;
+      }
+
+      function applyLinkVisualStates() {
+        const mapping = [
+          { key: 'ab', path: els.linkAB, glow: els.linkABGlow, label: els.labelABGroup },
+          { key: 'bc', path: els.linkBC, glow: els.linkBCGlow, label: els.labelBCGroup },
+          { key: 'ac', path: els.linkAC, glow: els.linkACGlow, label: els.labelACGroup },
+        ];
+
+        mapping.forEach(({ key, path, glow, label }) => {
+          const highlight = linkHighlights[key];
+          const active = isLinkActive(key);
+
+          path.classList.remove('active', 'disabled', 'transmitting', 'ack');
+          glow.classList.remove('disabled', 'transmitting', 'ack');
+          label.classList.remove('disabled', 'transmitting', 'ack');
+
+          if (highlight === 'tx') {
+            path.classList.add('transmitting');
+            glow.classList.add('transmitting');
+            label.classList.add('transmitting');
+          } else if (highlight === 'ack') {
+            path.classList.add('ack');
+            glow.classList.add('ack');
+            label.classList.add('ack');
+          } else if (active) {
+            path.classList.add('active');
+          } else {
+            path.classList.add('disabled');
+            glow.classList.add('disabled');
+            label.classList.add('disabled');
+          }
+        });
+      }
+
+      function safeGetBBox(textEl, fontPx = 9.2) {
+        let bbox = null;
+        try {
+          if (typeof textEl.getBBox === 'function') {
+            bbox = textEl.getBBox();
+          }
+        } catch (_) {
+          bbox = null;
+        }
+        const len = (textEl.textContent || '').trim().length || 8;
+        const estW = len * (fontPx * 0.64);
+        const estH = fontPx + 2;
+        if (!bbox || !Number.isFinite(bbox.width) || bbox.width <= 0) {
+          return { x: 0, y: 0, width: estW, height: estH, estimated: true };
+        }
+        return { x: bbox.x, y: bbox.y, width: bbox.width, height: bbox.height || estH, estimated: false };
+      }
+
+      function positionSvgLabel(groupEl, bgEl, textEl, x, y, padX = 8, padY = 4) {
+        textEl.setAttribute('x', String(x));
+        textEl.setAttribute('y', String(y));
+        const bbox = safeGetBBox(textEl, 9.2);
+        const bx = bbox.estimated ? x - bbox.width / 2 : bbox.x;
+        const by = bbox.estimated ? y - bbox.height / 2 : bbox.y;
+        bgEl.setAttribute('x', String(bx - padX));
+        bgEl.setAttribute('y', String(by - padY));
+        bgEl.setAttribute('width', String(bbox.width + padX * 2));
+        bgEl.setAttribute('height', String(bbox.height + padY * 2));
+      }
+
+      function layoutLinks() {
+        let canvasRect = null;
+        let rA = null;
+        let rB = null;
+        let rC = null;
+
+        try {
+          canvasRect = els.canvas.getBoundingClientRect();
+          rA = nodeEls.A.chassis.getBoundingClientRect();
+          rB = nodeEls.B.chassis.getBoundingClientRect();
+          rC = nodeEls.C.chassis.getBoundingClientRect();
+        } catch (_) {
+          canvasRect = null;
+        }
+
+        const hasValidBoxes =
+          canvasRect &&
+          canvasRect.width > 0 &&
+          canvasRect.height > 0 &&
+          rA && rA.width > 0 && rA.height > 0 &&
+          rB && rB.width > 0 && rB.height > 0 &&
+          rC && rC.width > 0 && rC.height > 0;
+
+        let pA;
+        let pB;
+        let pC;
+        let canvasWidth;
+        let canvasHeight;
+
+        if (hasValidBoxes) {
+          const toCenter = (r) => ({
+            x: r.left - canvasRect.left + r.width / 2,
+            y: r.top - canvasRect.top + r.height / 2,
+            width: r.width,
+          });
+          pA = toCenter(rA);
+          pB = toCenter(rB);
+          pC = toCenter(rC);
+          canvasWidth = canvasRect.width;
+          canvasHeight = canvasRect.height;
+        } else {
+          pA = { ...DEFAULT_GEOMETRY.pA };
+          pB = { ...DEFAULT_GEOMETRY.pB };
+          pC = { ...DEFAULT_GEOMETRY.pC };
+          canvasWidth = DEFAULT_GEOMETRY.canvasWidth;
+          canvasHeight = DEFAULT_GEOMETRY.canvasHeight;
+        }
+
+        els.svg.setAttribute('viewBox', `0 0 ${canvasWidth} ${canvasHeight}`);
+
+        const dAB = `M ${pA.x} ${pA.y} L ${pB.x} ${pB.y}`;
+        const dBC = `M ${pB.x} ${pB.y} L ${pC.x} ${pC.y}`;
+
+        const apexY = canvasWidth < 540 ? 33 : 37;
+        const ctrlX = (pA.x + pC.x) / 2;
+        const ctrlY = 2 * apexY - pA.y;
+        const dAC = `M ${pA.x} ${pA.y} Q ${ctrlX} ${ctrlY} ${pC.x} ${pC.y}`;
+
+        els.linkAB.setAttribute('d', dAB);
+        els.linkABGlow.setAttribute('d', dAB);
+        els.linkBC.setAttribute('d', dBC);
+        els.linkBCGlow.setAttribute('d', dBC);
+        els.linkAC.setAttribute('d', dAC);
+        els.linkACGlow.setAttribute('d', dAC);
+
+        geometry = {
+          pA,
+          pB,
+          pC,
+          ctrlX,
+          ctrlY,
+          apexY,
+          canvasWidth,
+          canvasHeight,
+        };
+
+        positionSvgLabel(els.labelACGroup, els.labelACBg, els.labelACText, ctrlX, apexY - 18, 9, 3.5);
+
+        const gapAB = Math.abs(pB.x - pA.x) - pA.width;
+        const hopLabelY = gapAB < 130 ? canvasHeight - 17 : pA.y + 20;
+        const hopPadX = gapAB < 130 ? 5 : 7;
+
+        positionSvgLabel(
+          els.labelABGroup,
+          els.labelABBg,
+          els.labelABText,
+          (pA.x + pB.x) / 2,
+          hopLabelY,
+          hopPadX,
+          3.5
+        );
+        positionSvgLabel(
+          els.labelBCGroup,
+          els.labelBCBg,
+          els.labelBCText,
+          (pB.x + pC.x) / 2,
+          hopLabelY,
+          hopPadX,
+          3.5
+        );
+
+        applyLinkVisualStates();
+        return geometry;
+      }
+
+      function sleep(ms, runToken) {
+        return new Promise((resolve) => {
+          setTimeout(() => {
+            resolve(runToken === state.runToken);
+          }, ms);
+        });
+      }
+
+      function animatePacketSegment({
+        fromId,
+        toId,
+        viaDirectArc = false,
+        durationMs,
+        mode,
+        tagText,
+        endProgress = 1,
+        runToken,
+      }) {
+        return new Promise((resolve) => {
+          if (runToken !== state.runToken) {
+            resolve(false);
+            return;
+          }
+
+          const geom = layoutLinks() || geometry || DEFAULT_GEOMETRY;
+          const pts = { A: geom.pA, B: geom.pB, C: geom.pC };
+          const fromPt = pts[fromId] || DEFAULT_GEOMETRY.pA;
+          const toPt = pts[toId] || DEFAULT_GEOMETRY.pC;
+          const ctrlPt = viaDirectArc ? { x: geom.ctrlX, y: geom.ctrlY } : null;
+
+          const pathD = ctrlPt
+            ? `M ${fromPt.x} ${fromPt.y} Q ${ctrlPt.x} ${ctrlPt.y} ${toPt.x} ${toPt.y}`
+            : `M ${fromPt.x} ${fromPt.y} L ${toPt.x} ${toPt.y}`;
+
+          els.activeRoutePath.setAttribute('d', pathD);
+          els.activeRoutePath.className = `active-route-path ${mode}`;
+
+          els.packetGroup.style.display = 'block';
+          els.packetGroup.setAttribute('class', `packet-group mode-${mode}`);
+          els.packetTagText.textContent = tagText;
+
+          const tagBox = safeGetBBox(els.packetTagText, 9);
+          const tagW = Math.max(40, tagBox.width + 12);
+          els.packetTagBg.setAttribute('x', String(-tagW / 2));
+          els.packetTagBg.setAttribute('width', String(tagW));
+
+          let totalLen = 0;
+          try {
+            if (typeof els.activeRoutePath.getTotalLength === 'function') {
+              const len = els.activeRoutePath.getTotalLength();
+              if (Number.isFinite(len) && len > 0) totalLen = len;
+            }
+          } catch (_) {
+            totalLen = 0;
+          }
+
+          function samplePoint(progress) {
+            const p = Math.min(1, Math.max(0, progress));
+            if (totalLen > 0 && typeof els.activeRoutePath.getPointAtLength === 'function') {
+              try {
+                const pt = els.activeRoutePath.getPointAtLength(totalLen * p);
+                if (pt && Number.isFinite(pt.x) && Number.isFinite(pt.y)) return pt;
+              } catch (_) {
+                // Fall back to analytical coordinates below
+              }
+            }
+            if (ctrlPt) {
+              const u = 1 - p;
+              return {
+                x: u * u * fromPt.x + 2 * u * p * ctrlPt.x + p * p * toPt.x,
+                y: u * u * fromPt.y + 2 * u * p * ctrlPt.y + p * p * toPt.y,
+              };
+            }
+            return {
+              x: fromPt.x + (toPt.x - fromPt.x) * p,
+              y: fromPt.y + (toPt.y - fromPt.y) * p,
+            };
+          }
+
+          function placePacket(progress) {
+            const pt = samplePoint(progress);
+            els.packetGroup.setAttribute('transform', `translate(${pt.x.toFixed(2)}, ${pt.y.toFixed(2)})`);
+            els.packetTag.setAttribute('transform', pt.y < 56 ? 'translate(0, 19)' : 'translate(0, -19)');
+          }
+
+          const startTime = performance.now();
+          let rafId = 0;
+          let watchdogId = 0;
+          let settled = false;
+
+          function cleanup() {
+            if (rafId && typeof cancelAnimationFrame === 'function') {
+              cancelAnimationFrame(rafId);
+            }
+            if (watchdogId) {
+              clearInterval(watchdogId);
+            }
+            if (typeof document !== 'undefined' && typeof document.removeEventListener === 'function') {
+              document.removeEventListener('visibilitychange', onTickCheck);
+            }
+          }
+
+          function finish(ok) {
+            if (settled) return;
+            settled = true;
+            cleanup();
+            if (!ok) {
+              els.packetGroup.style.display = 'none';
+              els.activeRoutePath.className = 'active-route-path';
+            }
+            resolve(ok);
+          }
+
+          function onTickCheck() {
+            if (settled) return;
+            if (runToken !== state.runToken) {
+              finish(false);
+              return;
+            }
+            const elapsed = performance.now() - startTime;
+            if (elapsed >= durationMs) {
+              placePacket(endProgress);
+              finish(true);
+            }
+          }
+
+          function frame(now) {
+            if (settled) return;
+            if (runToken !== state.runToken) {
+              finish(false);
+              return;
+            }
+
+            const rawT = Math.min(1, Math.max(0, (now - startTime) / durationMs));
+            const eased = rawT < 0.5 ? 4 * rawT * rawT * rawT : 1 - Math.pow(-2 * rawT + 2, 3) / 2;
+            placePacket(eased * endProgress);
+
+            if (rawT >= 1) {
+              finish(true);
+            } else {
+              rafId = requestAnimationFrame(frame);
+            }
+          }
+
+          placePacket(0);
+          watchdogId = setInterval(onTickCheck, 80);
+          if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+            document.addEventListener('visibilitychange', onTickCheck);
+          }
+          if (typeof requestAnimationFrame === 'function') {
+            rafId = requestAnimationFrame(frame);
+          } else {
+            setTimeout(onTickCheck, durationMs);
+          }
+        });
+      }
+
+      function hidePacketOverlay() {
+        els.packetGroup.style.display = 'none';
+        els.activeRoutePath.className = 'active-route-path';
+        linkHighlights.ab = null;
+        linkHighlights.bc = null;
+        linkHighlights.ac = null;
+        applyLinkVisualStates();
+      }
+
+      function setNodeTransientState(nodeId, { oledText, oledMode, led, rfClass }) {
+        const node = state.nodes[nodeId];
+        const dom = nodeEls[nodeId];
+        dom.unit.classList.remove('is-tx', 'is-rx', 'is-ack');
+        if (rfClass) dom.unit.classList.add(rfClass);
+
+        if (oledText) {
+          node.oledTemp = { text: oledText, mode: oledMode, led };
+        } else {
+          node.oledTemp = null;
+        }
+        renderNodes();
+      }
+
+      function clearAllTransientNodes() {
+        ['A', 'B', 'C'].forEach((id) => {
+          state.nodes[id].oledTemp = null;
+          nodeEls[id].unit.classList.remove('is-tx', 'is-rx', 'is-ack');
+        });
+        renderNodes();
+      }
+
+      function scheduleTransientClear(token, delayMs = 2600) {
+        setTimeout(() => {
+          if (token === state.runToken && !state.busy) {
+            clearAllTransientNodes();
+          }
+        }, delayMs);
+      }
+
+      function renderInbox({ status, pktId, routeText, payload, failureReason }) {
+        els.inbox.innerHTML = '';
+
+        const card = document.createElement('div');
+        card.className = 'inbox-message-card';
+
+        const metaRow = document.createElement('div');
+        metaRow.className = 'inbox-meta-row';
+
+        const leftMeta = document.createElement('span');
+        const pktSpan = document.createElement('span');
+        pktSpan.className = 'inbox-pkt';
+        pktSpan.textContent = pktId;
+        leftMeta.appendChild(pktSpan);
+        leftMeta.append(` · ${routeText}`);
+
+        const rightMeta = document.createElement('span');
+        rightMeta.textContent = nowTime();
+        metaRow.append(leftMeta, rightMeta);
+
+        const bodyEl = document.createElement('p');
+        bodyEl.className = `inbox-payload ${status === 'dropped' ? 'dropped' : ''}`;
+        if (status === 'delivered') {
+          bodyEl.textContent = `"${payload}"`;
+          els.inboxBadge.textContent = 'DELIVERED · ACK RX';
+          els.inboxBadge.className = 'inbox-badge delivered';
+        } else {
+          bodyEl.textContent = `Packet dropped: ${failureReason}`;
+          els.inboxBadge.textContent = 'DROPPED · NO ACK';
+          els.inboxBadge.className = 'inbox-badge dropped';
+        }
+
+        card.append(metaRow, bodyEl);
+        els.inbox.appendChild(card);
+      }
+
+      function getLinkKey(n1, n2) {
+        return [n1, n2].sort().join('').toLowerCase();
+      }
+
+      function resolveRoute(senderId, receiverId) {
+        const isAC =
+          (senderId === 'A' && receiverId === 'C') || (senderId === 'C' && receiverId === 'A');
+
+        if (!isAC) {
+          if (!state.nodes[receiverId].online) {
+            return {
+              mode: 'adjacent-drop',
+              hops: [[senderId, receiverId]],
+              reason: `Receiver ${state.nodes[receiverId].name} (${state.nodes[receiverId].deviceId}) is powered OFF.`,
+            };
+          }
+          return {
+            mode: 'direct-hop',
+            hops: [[senderId, receiverId]],
+            viaArc: false,
+          };
+        }
+
+        if (state.directEnabled) {
+          if (state.nodes[senderId].online && state.nodes[receiverId].online) {
+            return {
+              mode: 'direct-los',
+              hops: [[senderId, receiverId]],
+              viaArc: true,
+            };
+          }
+          return {
+            mode: 'direct-los-drop',
+            hops: [[senderId, receiverId]],
+            viaArc: true,
+            reason: `Receiver ${state.nodes[receiverId].name} (${state.nodes[receiverId].deviceId}) is offline and unreachable.`,
+          };
+        }
+
+        if (!state.nodes.B.online) {
+          return {
+            mode: 'no-path-drop',
+            hops: [],
+            reason: `Direct A \u2194 C link is OFF and Relay Node B (${state.nodes.B.deviceId}) is offline.`,
+          };
+        }
+
+        if (!state.nodes[receiverId].online) {
+          return {
+            mode: 'relay-hop2-drop',
+            hops: [
+              [senderId, 'B'],
+              ['B', receiverId],
+            ],
+            reason: `Relay ${state.nodes.B.deviceId} forwarded frame, but Receiver ${state.nodes[receiverId].name} (${state.nodes[receiverId].deviceId}) is offline.`,
+          };
+        }
+
+        return {
+          mode: 'relay-2hop',
+          hops: [
+            [senderId, 'B'],
+            ['B', receiverId],
+          ],
+          viaArc: false,
+        };
+      }
+
+      async function handleSendMessage() {
+        if (state.busy) return;
+
+        // Sync state with dropdown values in case modified programmatically
+        state.senderId = els.sender.value;
+        state.receiverId = els.receiver.value;
+
+        const senderId = state.senderId;
+        const receiverId = state.receiverId;
+        const rawMsg = els.msg.value.trim();
+
+        if (!rawMsg) {
+          setStatusBar('amber', 'Enter a short text message before transmitting.');
+          addLog('SYSTEM', 'TX aborted: text message payload cannot be empty.');
+          els.msg.focus();
+          return;
+        }
+
+        if (senderId === receiverId) {
+          setStatusBar('red', 'Cannot transmit: MESSAGE FROM and SEND TO must be different nodes.');
+          addLog(
+            'SYSTEM',
+            `Validation failed: sender (${state.nodes[senderId].deviceId}) and receiver must differ.`
+          );
+          return;
+        }
+
+        const sender = state.nodes[senderId];
+        const receiver = state.nodes[receiverId];
+
+        if (!sender.online) {
+          setStatusBar('red', `Transmission blocked: ${sender.name} (${sender.deviceId}) is powered OFF.`);
+          addLog('POWER', `TX aborted: ${sender.deviceId} is offline — press node to power ON.`);
+          return;
+        }
+
+        clearAllTransientNodes();
+        state.busy = true;
+        state.runToken += 1;
+        const token = state.runToken;
+        syncControlButtons();
+
+        try {
+          state.packetCounter += 1;
+          const pktId = formatPacketId(state.packetCounter);
+          state.metrics.sent += 1;
+          renderMetrics();
+
+          const route = resolveRoute(senderId, receiverId);
+          const preview = rawMsg.length > 36 ? `${rawMsg.slice(0, 33)}...` : rawMsg;
+
+          addLog('RADIO', `${sender.deviceId} channel clear (868/915 MHz); keying LoRa TX burst.`);
+          addLog('TX', `${pktId} | ${sender.deviceId} -> ${receiver.deviceId} | "${preview}" (${rawMsg.length} B)`);
+
+          setNodeTransientState(senderId, {
+            oledText: 'TX...',
+            oledMode: 'tx',
+            led: 'tx',
+            rfClass: 'is-tx',
+          });
+
+          if (route.mode === 'no-path-drop') {
+            setStatusBar('red', `${pktId} dropped — no direct LOS or relay path available.`);
+            addLog('NETWORK', `Route lookup ${sender.deviceId} -> ${receiver.deviceId} failed: no active link.`);
+            const ok = await sleep(650, token);
+            if (!ok) return;
+
+            addLog('DROP', `${pktId} dropped: ${route.reason}`);
+            renderInbox({
+              status: 'dropped',
+              pktId,
+              routeText: `${sender.deviceId} \u2717 ${receiver.deviceId}`,
+              failureReason: route.reason,
+            });
+            clearAllTransientNodes();
+            hidePacketOverlay();
+            return;
+          }
+
+          if (route.mode === 'direct-los' || route.mode === 'direct-hop') {
+            const viaArc = Boolean(route.viaArc);
+            const linkKey = getLinkKey(senderId, receiverId);
+            const routeLabel = viaArc
+              ? `${sender.deviceId} \u2192 ${receiver.deviceId} (Direct LOS)`
+              : `${sender.deviceId} \u2192 ${receiver.deviceId} (1-Hop)`;
+
+            addLog(
+              'NETWORK',
+              viaArc
+                ? `Direct LOS arc selected for ${pktId} (${sender.deviceId} -> ${receiver.deviceId}).`
+                : `Single-hop path selected for ${pktId} (${sender.deviceId} -> ${receiver.deviceId}).`
+            );
+            setStatusBar('amber', `Transmitting ${pktId}: ${routeLabel}...`);
+
+            linkHighlights[linkKey] = 'tx';
+            applyLinkVisualStates();
+
+            const ok = await animatePacketSegment({
+              fromId: senderId,
+              toId: receiverId,
+              viaDirectArc: viaArc,
+              durationMs: viaArc ? 1050 : 820,
+              mode: 'tx',
+              tagText: pktId,
+              runToken: token,
+            });
+            if (!ok) return;
+
+            setNodeTransientState(senderId, { oledText: 'WAIT ACK', oledMode: 'tx', led: 'tx', rfClass: null });
+            setNodeTransientState(receiverId, { oledText: 'RX OK', oledMode: 'rx', led: 'online', rfClass: 'is-rx' });
+            addLog('RX', `${pktId} decoded at ${receiver.deviceId} (RSSI -74 dBm, SNR +8.5 dB).`);
+
+            renderInbox({
+              status: 'delivered',
+              pktId,
+              routeText: routeLabel,
+              payload: rawMsg,
+            });
+
+            setStatusBar('cyan', `${pktId} received by ${receiver.deviceId}. Sending link-layer ACK...`);
+            setNodeTransientState(receiverId, { oledText: 'RX OK', oledMode: 'rx', led: 'online', rfClass: 'is-ack' });
+            linkHighlights[linkKey] = 'ack';
+            applyLinkVisualStates();
+
+            const ackOk = await animatePacketSegment({
+              fromId: receiverId,
+              toId: senderId,
+              viaDirectArc: viaArc,
+              durationMs: viaArc ? 800 : 650,
+              mode: 'ack',
+              tagText: 'ACK',
+              runToken: token,
+            });
+            if (!ackOk) return;
+
+            state.metrics.delivered += 1;
+            renderMetrics();
+            addLog('ACK', `${pktId} link-layer ACK confirmed at ${sender.deviceId}.`);
+            setStatusBar('green', `${pktId} delivered via ${routeLabel} · ACK confirmed.`);
+
+            hidePacketOverlay();
+            setNodeTransientState(senderId, { oledText: null });
+            setNodeTransientState(receiverId, { oledText: 'RX OK', oledMode: 'rx', led: 'online', rfClass: 'is-rx' });
+            scheduleTransientClear(token, 2600);
+            return;
+          }
+
+          if (route.mode === 'adjacent-drop' || route.mode === 'direct-los-drop') {
+            const viaArc = Boolean(route.viaArc);
+            const linkKey = getLinkKey(senderId, receiverId);
+            setStatusBar('amber', `Transmitting ${pktId} toward ${receiver.deviceId}...`);
+            addLog('NETWORK', `Attempting ${viaArc ? 'direct LOS' : '1-hop'} TX to ${receiver.deviceId}.`);
+
+            linkHighlights[linkKey] = 'tx';
+            applyLinkVisualStates();
+
+            const ok = await animatePacketSegment({
+              fromId: senderId,
+              toId: receiverId,
+              viaDirectArc: viaArc,
+              durationMs: 780,
+              mode: 'drop',
+              tagText: pktId,
+              endProgress: 0.88,
+              runToken: token,
+            });
+            if (!ok) return;
+
+            addLog('DROP', `${pktId} dropped — ${route.reason}`);
+            setStatusBar('red', `${pktId} dropped — ${route.reason}`);
+            renderInbox({
+              status: 'dropped',
+              pktId,
+              routeText: `${sender.deviceId} \u2717 ${receiver.deviceId}`,
+              failureReason: route.reason,
+            });
+
+            const settled = await sleep(350, token);
+            if (!settled) return;
+            hidePacketOverlay();
+            clearAllTransientNodes();
+            return;
+          }
+
+          if (route.mode === 'relay-2hop' || route.mode === 'relay-hop2-drop') {
+            const hop1Key = getLinkKey(senderId, 'B');
+            const hop2Key = getLinkKey('B', receiverId);
+            const routeLabel = `${sender.deviceId} \u2192 ${state.nodes.B.deviceId} \u2192 ${receiver.deviceId} (2-Hop Relay)`;
+
+            addLog('NETWORK', `Direct LOS disabled; routing ${pktId} via 2-hop relay ${state.nodes.B.deviceId}.`);
+            setStatusBar('amber', `Transmitting ${pktId} (Hop 1/2: ${sender.deviceId} \u2192 ${state.nodes.B.deviceId})...`);
+
+            linkHighlights[hop1Key] = 'tx';
+            applyLinkVisualStates();
+
+            const hop1Ok = await animatePacketSegment({
+              fromId: senderId,
+              toId: 'B',
+              viaDirectArc: false,
+              durationMs: 760,
+              mode: 'tx',
+              tagText: pktId,
+              runToken: token,
+            });
+            if (!hop1Ok) return;
+
+            setNodeTransientState(senderId, { oledText: 'WAIT ACK', oledMode: 'tx', led: 'tx', rfClass: null });
+            setNodeTransientState('B', { oledText: 'FWD...', oledMode: 'tx', led: 'tx', rfClass: 'is-tx' });
+            state.metrics.relays += 1;
+            renderMetrics();
+
+            addLog('RELAY', `${pktId} | ${state.nodes.B.deviceId} forwarding hop 2/2 -> ${receiver.deviceId}.`);
+            setStatusBar('amber', `Relaying ${pktId} via ${state.nodes.B.deviceId} (Hop 2/2 \u2192 ${receiver.deviceId})...`);
+
+            linkHighlights[hop1Key] = null;
+            linkHighlights[hop2Key] = 'tx';
+            applyLinkVisualStates();
+
+            if (route.mode === 'relay-hop2-drop') {
+              const hop2DropOk = await animatePacketSegment({
+                fromId: 'B',
+                toId: receiverId,
+                viaDirectArc: false,
+                durationMs: 720,
+                mode: 'drop',
+                tagText: pktId,
+                endProgress: 0.88,
+                runToken: token,
+              });
+              if (!hop2DropOk) return;
+
+              addLog('DROP', `${pktId} dropped at hop 2 — ${route.reason}`);
+              setStatusBar('red', `${pktId} dropped at hop 2 — ${route.reason}`);
+              renderInbox({
+                status: 'dropped',
+                pktId,
+                routeText: `${sender.deviceId} \u2192 ${state.nodes.B.deviceId} \u2717 ${receiver.deviceId}`,
+                failureReason: route.reason,
+              });
+
+              const settled = await sleep(350, token);
+              if (!settled) return;
+              hidePacketOverlay();
+              clearAllTransientNodes();
+              return;
+            }
+
+            const hop2Ok = await animatePacketSegment({
+              fromId: 'B',
+              toId: receiverId,
+              viaDirectArc: false,
+              durationMs: 760,
+              mode: 'tx',
+              tagText: pktId,
+              runToken: token,
+            });
+            if (!hop2Ok) return;
+
+            setNodeTransientState('B', { oledText: 'RELAY', oledMode: '', led: 'online', rfClass: null });
+            setNodeTransientState(receiverId, { oledText: 'RX OK', oledMode: 'rx', led: 'online', rfClass: 'is-rx' });
+            addLog('RX', `${pktId} decoded at ${receiver.deviceId} via relay ${state.nodes.B.deviceId}.`);
+
+            renderInbox({
+              status: 'delivered',
+              pktId,
+              routeText: routeLabel,
+              payload: rawMsg,
+            });
+
+            setStatusBar('cyan', `${pktId} delivered. Returning multi-hop link-layer ACK...`);
+            setNodeTransientState(receiverId, { oledText: 'RX OK', oledMode: 'rx', led: 'online', rfClass: 'is-ack' });
+            linkHighlights[hop2Key] = 'ack';
+            applyLinkVisualStates();
+
+            const ack2Ok = await animatePacketSegment({
+              fromId: receiverId,
+              toId: 'B',
+              viaDirectArc: false,
+              durationMs: 560,
+              mode: 'ack',
+              tagText: 'ACK',
+              runToken: token,
+            });
+            if (!ack2Ok) return;
+
+            setNodeTransientState('B', { oledText: 'FWD ACK', oledMode: 'rx', led: 'online', rfClass: 'is-ack' });
+            linkHighlights[hop2Key] = null;
+            linkHighlights[hop1Key] = 'ack';
+            applyLinkVisualStates();
+
+            const ack1Ok = await animatePacketSegment({
+              fromId: 'B',
+              toId: senderId,
+              viaDirectArc: false,
+              durationMs: 560,
+              mode: 'ack',
+              tagText: 'ACK',
+              runToken: token,
+            });
+            if (!ack1Ok) return;
+
+            state.metrics.delivered += 1;
+            renderMetrics();
+            addLog('ACK', `${pktId} multi-hop ACK confirmed at ${sender.deviceId} via ${state.nodes.B.deviceId}.`);
+            setStatusBar('green', `${pktId} delivered via ${routeLabel} · ACK confirmed.`);
+
+            hidePacketOverlay();
+            setNodeTransientState(senderId, { oledText: null });
+            setNodeTransientState('B', { oledText: null });
+            setNodeTransientState(receiverId, { oledText: 'RX OK', oledMode: 'rx', led: 'online', rfClass: 'is-rx' });
+            scheduleTransientClear(token, 2600);
+          }
+        } catch (err) {
+          addLog('DROP', `TX error recovered: ${err && err.message ? err.message : 'unexpected error'}`);
+          setStatusBar('red', 'Transmission interrupted — simulator recovered and ready.');
+          hidePacketOverlay();
+          clearAllTransientNodes();
+        } finally {
+          if (token === state.runToken) {
+            state.busy = false;
+          }
+          if (!state.busy) {
+            els.sendBtn.disabled = false;
+          }
+          syncControlButtons();
+        }
+      }
+
+      function toggleNodePower(nodeId, source = 'canvas') {
+        if (state.busy) {
+          setStatusBar('amber', 'Wait for current RF packet transmission to complete before toggling power.');
+          return;
+        }
+
+        const node = state.nodes[nodeId];
+        node.online = !node.online;
+        node.oledTemp = null;
+
+        renderNodes();
+        syncControlButtons();
+        applyLinkVisualStates();
+
+        const powerState = node.online ? 'ON' : 'OFF';
+        addLog(
+          'POWER',
+          `${node.name} (${node.deviceId}) powered ${powerState}${source === 'button' ? ' via control bar' : ''}.`
+        );
+
+        if (nodeId === 'B') {
+          addLog(
+            'NETWORK',
+            node.online
+              ? `Relay path ${state.nodes.A.deviceId} <-> ${node.deviceId} <-> ${state.nodes.C.deviceId} restored.`
+              : `Relay node ${node.deviceId} offline — multi-hop relay links unavailable.`
+          );
+        } else {
+          addLog(
+            'NETWORK',
+            node.online
+              ? `${node.deviceId} rejoined 868/915 MHz mesh topology.`
+              : `${node.deviceId} disconnected from RF topology.`
+          );
+        }
+
+        setStatusBar(
+          node.online ? 'green' : 'amber',
+          `${node.name} (${node.deviceId}) is now ${node.online ? 'ONLINE' : 'OFFLINE'}.`
+        );
+      }
+
+      function toggleDirectLink() {
+        if (state.busy) return;
+        state.directEnabled = !state.directEnabled;
+
+        renderNodes();
+        syncControlButtons();
+        applyLinkVisualStates();
+
+        addLog('CONFIG', `Direct A \u2194 C LOS link switched ${state.directEnabled ? 'ON' : 'OFF'}.`);
+        addLog(
+          'NETWORK',
+          state.directEnabled
+            ? 'A <-> C traffic will use direct line-of-sight arc when both endpoints are online.'
+            : 'A <-> C traffic will fall back to 2-hop relay via Node B (FL-B02).'
+        );
+        setStatusBar(
+          state.directEnabled ? 'cyan' : 'amber',
+          state.directEnabled
+            ? 'Direct A \u2194 C line-of-sight link enabled.'
+            : 'Direct A \u2194 C link disabled — multi-hop relay via Node B active.'
+        );
+      }
+
+      function handleRoleChange(changedField) {
+        const prevSender = state.senderId;
+        const prevReceiver = state.receiverId;
+
+        let nextSender = els.sender.value;
+        let nextReceiver = els.receiver.value;
+        let autoSwitched = false;
+
+        if (nextSender === nextReceiver) {
+          autoSwitched = true;
+          if (changedField === 'sender') {
+            nextReceiver =
+              prevSender !== nextSender
+                ? prevSender
+                : ['C', 'B', 'A'].find((id) => id !== nextSender) || 'C';
+            els.receiver.value = nextReceiver;
+          } else {
+            nextSender =
+              prevReceiver !== nextReceiver
+                ? prevReceiver
+                : ['A', 'B', 'C'].find((id) => id !== nextReceiver) || 'A';
+            els.sender.value = nextSender;
+          }
+        }
+
+        state.senderId = nextSender;
+        state.receiverId = nextReceiver;
+
+        clearAllTransientNodes();
+        syncControlButtons();
+
+        const sender = state.nodes[state.senderId];
+        const receiver = state.nodes[state.receiverId];
+
+        if (autoSwitched) {
+          addLog(
+            'CONFIG',
+            `Auto-switched ${changedField === 'sender' ? 'receiver' : 'sender'} to prevent self-send: ${sender.deviceId} -> ${receiver.deviceId}.`
+          );
+        } else {
+          addLog(
+            'CONFIG',
+            `${changedField === 'sender' ? 'Sender' : 'Receiver'} updated: ${sender.deviceId} -> ${receiver.deviceId}.`
+          );
+        }
+        setStatusBar(
+          'cyan',
+          `Route configured: ${sender.name} (${sender.deviceId}) \u2192 ${receiver.name} (${receiver.deviceId}).`
+        );
+      }
+
+      function resetDemo() {
+        state.runToken += 1;
+        state.busy = false;
+
+        state.nodes.A.online = true;
+        state.nodes.B.online = true;
+        state.nodes.C.online = true;
+        state.nodes.A.oledTemp = null;
+        state.nodes.B.oledTemp = null;
+        state.nodes.C.oledTemp = null;
+
+        state.directEnabled = true;
+        state.senderId = 'A';
+        state.receiverId = 'C';
+        state.packetCounter = 0;
+        state.metrics = { sent: 0, delivered: 0, relays: 0 };
+        state.logCount = 0;
+
+        els.sender.value = 'A';
+        els.receiver.value = 'C';
+        els.msg.value = 'Team reached checkpoint. All safe.';
+        els.charCounter.textContent = `${els.msg.value.length} / 90`;
+
+        els.inboxBadge.textContent = 'AWAITING TX';
+        els.inboxBadge.className = 'inbox-badge idle';
+        els.inbox.innerHTML =
+          '<p class="inbox-empty">No packets received yet. Configure a route above and click <strong>Send message</strong> to simulate LoRa transmission.</p>';
+
+        els.log.innerHTML = '';
+
+        hidePacketOverlay();
+        clearAllTransientNodes();
+        syncControlButtons();
+        renderMetrics();
+        layoutLinks();
+
+        setStatusBar('green', 'System ready. Nodes FL-A01, FL-B02, and FL-C03 online on 868/915 MHz.');
+
+        addLog('SYSTEM', 'FIELDLINK LoRa simulator initialized (Demo Mode).');
+        addLog('RADIO', 'Sub-GHz transceiver front-end locked to 868/915 MHz · SF7 · BW 125 kHz.');
+        addLog('NETWORK', '3 nodes online: FL-A01 (Sender), FL-B02 (Relay), FL-C03 (Receiver).');
+      }
+
+      function bindEvents() {
+        ['A', 'B', 'C'].forEach((id) => {
+          const unit = nodeEls[id].unit;
+          unit.addEventListener('click', () => toggleNodePower(id, 'canvas'));
+          unit.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              toggleNodePower(id, 'canvas');
+            }
+          });
+        });
+
+        els.sender.addEventListener('change', () => handleRoleChange('sender'));
+        els.receiver.addEventListener('change', () => handleRoleChange('receiver'));
+
+        els.msg.addEventListener('input', () => {
+          els.charCounter.textContent = `${els.msg.value.length} / 90`;
+        });
+
+        els.msg.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            handleSendMessage();
+          }
+        });
+
+        els.sendBtn.addEventListener('click', handleSendMessage);
+        els.toggleDirectBtn.addEventListener('click', toggleDirectLink);
+        els.toggleRelayBtn.addEventListener('click', () => toggleNodePower('B', 'button'));
+        els.resetBtn.addEventListener('click', resetDemo);
+
+        window.addEventListener('resize', layoutLinks);
+        if (typeof ResizeObserver !== 'undefined') {
+          const ro = new ResizeObserver(() => layoutLinks());
+          ro.observe(els.canvas);
+        }
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(layoutLinks);
+        }
+      }
+
+      function init() {
+        cacheDom();
+        bindEvents();
+        resetDemo();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
 </body>
 </html>
